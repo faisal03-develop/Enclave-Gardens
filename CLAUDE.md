@@ -12,7 +12,7 @@ A proof-of-concept website Faisal is preparing to show this venue in Accra. It i
 
 The rules that matter most:
 
-- Stop after task 3 and show Faisal the drawing.
+- The drawing is approved. Stop after task 9 and show Faisal every page.
 - Never message, email or call the business. Faisal does the outreach.
 - Never invent facts. Unknowns are listed in section 12 of `BUILD.md`.
 - Forms in the demo send nothing.

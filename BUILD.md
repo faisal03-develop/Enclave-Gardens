@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. If that skill is not installed, follow section 9 in order. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A phone-first concept website where a visitor sets up an event in a drawn venue, sends a sample enquiry, and finds it waiting on a sample owner screen.
+**Goal:** A phone-first concept website of nine public pages where a visitor explores the venue, sets up an event in a drawn space, sends a sample enquiry, and finds it waiting on a sample owner screen.
 
-**Architecture:** Two static pages, `/` and `/owner`, in one Next.js app with no backend. Small tested functions in `lib/` decide the scene, the form rules and the booking rules. The enquiry lives in `sessionStorage`, so it stays in one browser tab.
+**Architecture:** Nine static public pages and a sample `/owner` page, in one Next.js app with no backend. Small tested functions in `lib/` decide the scene, the form rules and the booking rules. The enquiry lives in `sessionStorage`, so it stays in one browser tab.
 
 **Tech Stack:** Next.js 16, React, TypeScript, Tailwind CSS 4, SVG, Vitest, Playwright.
 
-**Spec:** sections 1 to 7 of this file. They hold the design Faisal approved on 29 December 2026. The original, with the options he turned down, is `leads/enclave-gardens-event-center-design.md` in his Google Maps LEADS project.
+**Spec:** sections 1 to 7 of this file. They hold the design Faisal approved on 29 December 2026, plus the extra pages he asked for the same day. The original, with the options he turned down, is `leads/enclave-gardens-event-center-design.md` in his Google Maps LEADS project.
 
 Accra, Ghana. Research checked on 29 December 2026. The pitch is on Tuesday 12 January 2027.
 
@@ -16,7 +16,7 @@ Accra, Ghana. Research checked on 29 December 2026. The pitch is on Tuesday 12 J
 
 You are building this for Faisal, a full-stack developer, who will show it to the venue's owner as a proof of concept.
 
-- **Work through section 9 in order.** There is one planned stop, after Task 3: show Faisal the drawing and wait for his yes. The whole idea depends on it.
+- **Work through section 9 in order.** There were two planned stops. The first, after Task 3, is done: Faisal approved the drawing. The second is after Task 9: show him every page and wait for his yes.
 - **Otherwise stop only** before deploying, pushing to a remote, spending money, or if a fact you truly need is missing.
 - **If something is unclear**, choose the simplest option that fits section 3 and record it in `NOTES.md`.
 - **Before writing code**, read `site/AGENTS.md` if it exists, and the relevant pages in `site/node_modules/next/dist/docs/`. The installed Next.js may be newer than what you know.
@@ -32,8 +32,10 @@ You are building this for Faisal, a full-stack developer, who will show it to th
 | Address | 3a Justice E.P. Sowah Ave, Accra, Ghana | Yes |
 | Hours | Monday to Saturday 9:00 to 19:00, Sunday 12:00 to 15:00. Time zone Africa/Accra | Yes |
 | Google rating | 4.5 from 478 reviews, checked 29 December 2026 | Yes, with the date |
-| Event types | Weddings, parties, corporate events and a market, from reviews and directories | Only as choices, never as a list of services |
-| Indoor and outdoor space | Mentioned by a reviewer and a directory | Only as the Garden and Hall choices |
+| Event types | Weddings, parties, corporate events and a market, from reviews and directories | As choices and planning pages. Never say what the venue provides |
+| Indoor and outdoor space | Mentioned by a reviewer and a directory | As Garden and Hall, with no sizes or features |
+| What guests mention | Neat and well kept, clean washrooms, a helpful team, a quiet part of East Legon near the airport and shops. From five Google reviews | Yes, in the exact words of section 5, with the source note |
+| Accra Goods Market | An events site listed it at Enclave Gardens on 1 and 2 December 2023 | Yes, once, on the Markets page |
 | Prices | Quoted on a TikTok page, not confirmed | **No** |
 | Reviewer complaints | Cooling, parking, washrooms | **No** |
 
@@ -116,7 +118,7 @@ An angled view from a raised corner, in flat shapes with one shadow tone. It is 
 
 ## 5. Pages and final copy
 
-British English, short and warm. All of it lives in `site/content/copy.ts`.
+British English, short and warm. Text for the planner, enquiry and owner screen lives in `site/content/copy.ts`. Text for the extra pages lives in `site/content/pages.ts`.
 
 ### Home, `/`
 
@@ -145,7 +147,7 @@ British English, short and warm. All of it lives in `site/content/copy.ts`.
 | Done line | This is a demo. Nothing was sent to the venue. |
 | Done button | See it on the owner's screen |
 | Again | Plan another event |
-| Details heading | Visit or call |
+| Details heading, on `/visit` | Visit or call |
 | Rating | 4.5 on Google from 478 reviews, checked 29 December 2026 |
 | Map link | Get directions |
 | Hours note | Holiday hours may differ. Please call first. |
@@ -158,6 +160,136 @@ British English, short and warm. All of it lives in `site/content/copy.ts`.
 | Date not allowed | Choose a date from tomorrow, up to two years ahead. |
 | Name missing | Enter your name. |
 | Phone not valid | Enter a phone number with 8 to 15 digits. |
+
+### Site map
+
+Added on 29 December 2026, after Faisal approved the drawing and asked for a fuller site.
+
+```text
+/                      Home: the planner, then a way into every other page
+/events                All four event types
+  /events/weddings
+  /events/parties
+  /events/corporate
+  /events/markets
+/spaces                Garden, hall, and using both
+/gallery               Marked places for the venue's own photos
+/visit                 Phone, map, hours and common questions
+/owner                 Sample owner screen, linked from the footer and the end of the enquiry only
+```
+
+**Header on every page except `/owner`:** Enclave Gardens Event Center (links home) · Events · Spaces · Gallery · Visit · button "Plan your event", which goes to `/#planner`. On phones the four links sit behind a "Menu" button, and the main button stays visible. Mark the current page with `aria-current="page"` and an underline.
+
+**Footer on every page:** the four header links, the phone number, the credit line, and "Owner screen (sample)".
+
+**Breadcrumb on the four event pages only:** Home / Events / Weddings.
+
+**Links:** each event page links to its two nearest events, to Spaces, and to the planner with that event already chosen (`/?event=wedding#planner`). No page is a dead end.
+
+The words below describe how to plan an event. They never say what the venue provides, because that is not confirmed.
+
+### Home, more sections
+
+They come after the enquiry, in this order. The full visit details move to `/visit`.
+
+| Place | Text |
+| --- | --- |
+| Events heading | Four ways to use the space |
+| Events cards | Weddings: An aisle, round tables and lights at dusk. · Parties: Tables around an open floor. · Corporate events: Rows facing one screen. · Markets: Stalls with room to walk between. |
+| Events link | See all events |
+| Spaces heading | Garden, hall, or a day that uses both |
+| Spaces line | Start outside and finish indoors, or keep everyone in one place. |
+| Spaces link | Compare the spaces |
+| Guests heading | What guests mention |
+| Guests list | A neat, well-kept place · Clean washrooms · A team that helps during the event · A quiet part of East Legon, near the airport and shops |
+| Guests note | From five Google reviews read on 29 December 2026, in our own words. |
+| Rating | 4.5 on Google from 478 reviews, checked 29 December 2026 |
+| Gallery heading | Your photos would go here |
+| Gallery link | See the gallery layout |
+| Visit heading | Come and see it |
+| Visit line | Call first, so someone is free to show you around. |
+| Visit links | the phone number · Hours and directions |
+
+### Events, `/events`
+
+| Place | Text |
+| --- | --- |
+| Headline | What are you bringing together? |
+| Line | Pick the closest one. You can change everything in the planner. |
+| Cards | The four cards from Home, each with its own drawing |
+| Last card | Something else: Tell us what it is, and start from the empty space. Links to `/?event=other#planner` |
+
+### Event pages
+
+All four share one template: breadcrumb, headline, line, a large drawing with a garden and hall switch, "How this is set up", "Settle these before you ask", the button, then links to two other events.
+
+| | Weddings | Parties |
+| --- | --- | --- |
+| Headline | From the aisle to the last dance | Put the floor in the middle |
+| Line | See the ceremony and the tables in one place before you book anything. | Birthdays, anniversaries and reunions, with the tables pulled back to leave room. |
+| Set up 1 | The aisle leads straight to the stage, so everyone sees you arrive. | The open floor sits in front of the stage, where the music is. |
+| Set up 2 | Round tables sit on both sides, close to the ceremony. | Tables form a ring, so people can sit and still watch the floor. |
+| Set up 3 | String lights come on at dusk in the garden. | More guests add tables around the edge. The floor stays open. |
+| Settle 1 | Ceremony and reception in one space, or one in each? | How many guests will want a seat at the same time? |
+| Settle 2 | How many guests, including family who may bring others? | Live band, DJ or a speaker? |
+| Settle 3 | If you choose the garden, what is the plan for rain? | What time does it need to end? |
+| Button | Plan a wedding | Plan a party |
+| Other events | Parties, Corporate events | Weddings, Markets |
+
+| | Corporate events | Markets |
+| --- | --- | --- |
+| Headline | Every seat faces the speaker | Room to stop, and room to pass |
+| Line | Conferences, launches and training days, laid out in rows. | Set out the stalls, then check that people can still walk between them. |
+| Set up 1 | Two blocks of chairs leave a clear path down the middle. | Stalls stand in lines, so visitors pass each one. |
+| Set up 2 | The screen and stage sit at the front, in view of every row. | The walkway stays open as you add more. |
+| Set up 3 | More guests add rows at the back. | There is no stage, which leaves the whole floor for traders. |
+| Settle 1 | Rows for a talk, or tables for group work? | How many traders, and does each bring a stall? |
+| Settle 2 | What will you show on the screen, and who runs it? | Which stalls need power? |
+| Settle 3 | Do guests need a second space for food or breaks? | When can traders arrive to set up? |
+| Extra line | None | The Accra Goods Market was listed at Enclave Gardens in December 2023. |
+| Button | Plan a corporate event | Plan a market |
+| Other events | Markets, Parties | Corporate events, Weddings |
+
+### Spaces, `/spaces`
+
+| Place | Text |
+| --- | --- |
+| Headline | Garden, hall, or both |
+| Line | Choose an event and see it in each space, side by side. |
+| Control | The four event choices. Garden and hall drawings change together, side by side on desktop and stacked on phones |
+| Garden heading | The garden |
+| Garden text | For ceremonies, markets and evenings under the lights. Think about sun, rain and how far the sound carries. |
+| Hall heading | The hall |
+| Hall text | For talks, screens and dinners that should not depend on the weather. Think about where people queue and how they move between tables. |
+| Both heading | One day, two spaces |
+| Both text | A wedding could start in the garden and move into the hall for dinner. Ask whether both are free on your date. |
+| Note | Illustration only, not the real floor plan. The venue will confirm sizes and what fits. |
+| Button | Plan your event |
+
+### Gallery, `/gallery`
+
+| Place | Text |
+| --- | --- |
+| Headline | The best photos are already yours |
+| Line | This page is ready for the venue's own pictures. Each space below says which photo would work best. |
+| Garden | The garden by day · The garden after dark, lights on · A table, close up |
+| Hall | The hall, empty and wide · The hall set for a wedding · The stage from the back row |
+| Events | A couple arriving · A market from above · Guests on the dance floor |
+| Label in each | Your photo here |
+
+These are marked frames in different sizes, with a thin border and a simple line drawing. They must look planned, never like broken images. Use no stock photos.
+
+### Visit, `/visit`
+
+| Place | Text |
+| --- | --- |
+| Headline | Come and see it |
+| Details | The existing phone, address, directions, hours and rating |
+| Questions heading | Questions people ask first |
+| Questions line | The answers come from the venue. These are the ones worth having ready. |
+| Questions | How many guests fit in the garden, and in the hall? · What is included in the price? · Can we bring our own caterer and decorator? · Where do guests park? · What happens if it rains? · How do we hold a date, and is there a deposit? |
+| Answer under each | The venue will answer this. |
+| Button | Ask about a date, which goes to `/#enquiry` |
 
 ### Owner screen, `/owner`
 
@@ -232,10 +364,15 @@ enclave_gardens_event_center/
     app/layout.tsx         fonts, metadata, concept label
     app/page.tsx           home
     app/owner/page.tsx     owner screen
+    app/events/            all events, and one page for each
+    app/spaces/, app/gallery/, app/visit/
     app/globals.css        both colour sets
     components/            ConceptLabel, Planner, EventScene, SceneItems,
-                           EnquiryForm, VisitDetails, OwnerBoard, MonthCalendar
-    content/copy.ts        all text from section 5
+                           EnquiryForm, VisitDetails, OwnerBoard, MonthCalendar,
+                           SiteHeader, SiteFooter, HomeSections, EventCard,
+                           SceneSwitch, SpaceCompare, PhotoFrame
+    content/copy.ts        planner, enquiry and owner text
+    content/pages.ts       text for the extra pages
     data/business.json     copy of data/business.json
     lib/types.ts           shared types
     lib/scene.ts           light, level, items, projection
@@ -405,7 +542,7 @@ test("project maps the floor corners", () => {
 - [x] Run `npm run test:e2e`. Expected: PASS
 - [x] Save screenshots of all five events in both spaces, at 390 px and 1440 px, in `docs/screens/`. Study them. Tables must read as tables on a phone, and dusk must feel warm, not muddy
 - [x] Commit: `git commit -m "Draw the space"`
-- [ ] **STOP.** Show Faisal the screenshots and how to open the page. Continue only after he says yes
+- [x] **STOP.** Show Faisal the screenshots and how to open the page. Approved on 29 December 2026
 
 ### Task 4: Enquiry, booking and saving rules
 
@@ -519,13 +656,77 @@ test("saving survives blocked storage", () => {
 - [ ] Take screenshots at 390 px and 1440 px, and fix what looks wrong
 - [ ] Commit: `git commit -m "Add the sample owner screen"`
 
-### Task 7: Final check and handover
+### Task 7: Header, footer and page frame
+
+**Files:** `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `content/pages.ts`, `components/Planner.tsx`, `app/page.tsx`, `e2e/pages.spec.ts`
+
+**Produces:** `<SiteHeader />`, `<SiteFooter />`, and in `content/pages.ts`:
+
+```ts
+export type EventSlug = "weddings" | "parties" | "corporate" | "markets";
+export interface EventPage {
+  slug: EventSlug; event: EventType; name: string; card: string; headline: string; line: string;
+  setUp: [string, string, string]; settle: [string, string, string];
+  extra?: string; button: string; others: [EventSlug, EventSlug];
+}
+export const eventPages: Record<EventSlug, EventPage>;
+```
+
+- [ ] Write `e2e/pages.spec.ts` with these tests:
+  - `every page has the label, one main heading and noindex`: loop over all nine public pages, and `/owner`
+  - `every page has its own title`: no two pages share a `<title>`
+  - `no dead links`: follow every internal link from Home, and each returns 200
+  - `the menu works on a phone`: it opens by tap and by keyboard, Escape closes it, and focus returns to the button
+  - `the planner opens on the chosen event`: `/?event=market#planner` starts in daylight with stalls, and `/?event=nonsense` starts on Wedding
+- [ ] Run `npm run test:e2e`. Expected: FAIL
+- [ ] Build the header and footer in the dusk colours on every page, so they stay steady while the light changes. The venue name moves from the Home intro into the header
+- [ ] Give the planner `id="planner"`, and read `?event=` in its existing after-load effect
+- [ ] Check at 390 x 844 that the drawing and the event choices still fit on the first screen
+- [ ] Run the menu and planner tests. Expected: PASS. The page tests pass after Task 8
+- [ ] Commit: `git commit -m "Add the header, footer and page frame"`
+
+### Task 8: Event, space, gallery and visit pages
+
+**Files:** `app/events/page.tsx`, `app/events/[slug]/page.tsx`, `app/spaces/page.tsx`, `app/gallery/page.tsx`, `app/visit/page.tsx`, `components/EventCard.tsx`, `components/SceneSwitch.tsx`, `components/SpaceCompare.tsx`, `components/PhotoFrame.tsx`, `e2e/pages.spec.ts`
+
+**Consumes:** `eventPages`, `EventScene`, `lightFor`, `VisitDetails`
+
+- [ ] Add these tests:
+  - `each event page shows its own event`: right headline, right drawing and right light, and its button opens the planner on that event
+  - `spaces changes both drawings together`: choosing Market shows stalls in both
+  - `the gallery is honest`: nine frames say "Your photo here", and the page has no `<img>`
+  - `visit answers nothing it cannot know`: six questions, each with "The venue will answer this."
+- [ ] Run `npm run test:e2e`. Expected: FAIL
+- [ ] Build the pages. The four event pages are generated at build time, and an unknown name returns 404
+- [ ] On an event page the whole page takes its event's light. On cards, each card sets its own `data-light`, so dusk and day sit side by side
+- [ ] Several drawings can share a page, so make every SVG `id` in `SceneDefs` unique to its drawing
+- [ ] Vary the layouts. Weddings and Markets put the drawing on the left, Parties and Corporate on the right
+- [ ] Run `npm run test:e2e`. Expected: PASS
+- [ ] Commit: `git commit -m "Add the event, space, gallery and visit pages"`
+
+### Task 9: Fill out Home
+
+**Files:** `app/page.tsx`, `components/HomeSections.tsx`, `e2e/pages.spec.ts`
+
+- [ ] Add these tests:
+  - `home leads to every main page`: there are links to all four event pages, Spaces, Gallery and Visit
+  - `what guests mention is sourced`: the list and its note are both visible
+- [ ] Run `npm run test:e2e`. Expected: FAIL
+- [ ] In `e2e/foundation.spec.ts`, check the address on `/visit` instead of Home, and allow the phone link to appear more than once
+- [ ] Build the sections in the order in section 5. The event cards show small drawings. The gallery section shows three frames
+- [ ] Load drawings below the first screen without slowing it. They are plain SVG from the server, with no script
+- [ ] Run `npm run test:e2e`. Expected: PASS
+- [ ] Take screenshots of every page at 390 px and 1440 px. Look for three near-identical sections in a row, and vary them
+- [ ] Commit: `git commit -m "Fill out the home page"`
+- [ ] **STOP.** Show Faisal all the pages before the final check
+
+### Task 10: Final check and handover
 
 - [ ] Check 360, 390, 768 and 1440 px, and 200% zoom: no sideways scroll, cut-off text or covered buttons
 - [ ] Complete the whole flow with the keyboard only, then once with reduced motion on
 - [ ] Compare every fact on screen with section 1, and every sentence with section 5
 - [ ] Run `npm test && npm run test:e2e && npm run lint && npm run build`. Expected: all pass with no warnings you caused
-- [ ] Run Lighthouse on the production build (`npm run start`) for both pages. Record the scores in `NOTES.md`
+- [ ] Run Lighthouse on the production build (`npm run start`) for Home, one event page, Spaces and `/owner`. Record the scores in `NOTES.md`
 - [ ] Save final screenshots in `docs/screens/`, and finish `NOTES.md`: what was built, decisions made, what is a sample
 - [ ] Commit: `git commit -m "Finish the concept"`
 - [ ] Tell Faisal it is ready, how to open it (`cd site && npm run dev`, then http://localhost:3000), and ask whether to deploy
@@ -534,7 +735,8 @@ test("saving survives blocked storage", () => {
 
 - On a phone, someone can go from opening the page to seeing their enquiry on the owner screen without help
 - Each event visibly changes both the drawing and the light
-- The concept label is on both pages, and the noindex header is present
+- The concept label and the noindex header are on every page
+- Every page has its own purpose, and none is a dead end
 - No request leaves the site during the whole flow
 - No price, capacity, service claim or realistic invented person appears anywhere
 - All tests pass, and Lighthouse mobile is 95 or more for performance and accessibility
