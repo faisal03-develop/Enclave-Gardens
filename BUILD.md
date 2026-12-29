@@ -672,18 +672,18 @@ export interface EventPage {
 export const eventPages: Record<EventSlug, EventPage>;
 ```
 
-- [ ] Write `e2e/pages.spec.ts` with these tests:
+- [x] Write `e2e/pages.spec.ts` with these tests:
   - `every page has the label, one main heading and noindex`: loop over all nine public pages, and `/owner`
   - `every page has its own title`: no two pages share a `<title>`
   - `no dead links`: follow every internal link from Home, and each returns 200
   - `the menu works on a phone`: it opens by tap and by keyboard, Escape closes it, and focus returns to the button
   - `the planner opens on the chosen event`: `/?event=market#planner` starts in daylight with stalls, and `/?event=nonsense` starts on Wedding
-- [ ] Run `npm run test:e2e`. Expected: FAIL
-- [ ] Build the header and footer in the dusk colours on every page, so they stay steady while the light changes. The venue name moves from the Home intro into the header
-- [ ] Give the planner `id="planner"`, and read `?event=` in its existing after-load effect
-- [ ] Check at 390 x 844 that the drawing and the event choices still fit on the first screen
-- [ ] Run the menu and planner tests. Expected: PASS. The page tests pass after Task 8
-- [ ] Commit: `git commit -m "Add the header, footer and page frame"`
+- [x] Run `npm run test:e2e`. Expected: FAIL
+- [x] Build the header and footer in the dusk colours on every page, so they stay steady while the light changes. The venue name moves from the Home intro into the header
+- [x] Give the planner `id="planner"`, and read `?event=` in its existing after-load effect
+- [x] Check at 390 x 844 that the drawing and the event choices still fit on the first screen
+- [x] Run the menu and planner tests. Expected: PASS. The page tests pass after Task 8
+- [x] Commit: `git commit -m "Add the header, footer and page frame"`
 
 ### Task 8: Event, space, gallery and visit pages
 

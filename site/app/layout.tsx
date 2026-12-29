@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Figtree, Young_Serif } from "next/font/google";
 import { ConceptLabel } from "@/components/ConceptLabel";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
@@ -17,7 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-GB" className={`${figtree.variable} ${youngSerif.variable} antialiased`}>
       <body>
         <ConceptLabel />
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

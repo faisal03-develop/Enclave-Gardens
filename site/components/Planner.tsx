@@ -9,23 +9,32 @@ import { EnquiryForm } from "./EnquiryForm";
 import { EventScene } from "./EventScene";
 
 const events = Object.keys(copy.event.choices) as EventType[];
+const FIRST_EVENT: EventType = "wedding";
 const spaces = Object.keys(copy.space.choices) as Space[];
 
 export function Planner({ intro, children }: { intro: React.ReactNode; children: React.ReactNode }) {
-  const [event, setEvent] = useState<EventType>("wedding");
+  const [event, setEvent] = useState<EventType>(FIRST_EVENT);
   const [guests, setGuests] = useState(120);
   const [space, setSpace] = useState<Space>("garden");
   const [bothView, setBothView] = useState<"garden" | "hall">("garden");
   const [changed, setChanged] = useState(false);
   const enquiry = useRef<HTMLElement>(null);
   const id = useId();
+  const planner = useRef<HTMLDivElement>(null);
   const choices = useRef<HTMLDivElement>(null);
+
+  const hasRun = useRef(false);
 
   // On a slow phone the controls can be used before this script loads.
   // React does not hear those changes, so read them from the page once.
+  // A link such as /?event=market also asks for an event here.
   useEffect(() => {
     const value = (selector: string) => choices.current?.querySelector<HTMLInputElement>(selector)?.value;
-    setEvent((now) => (value("[data-choice=event] :checked") as EventType) ?? now);
+    const shown = value("[data-choice=event] :checked") as EventType | undefined;
+    const asked = events.find((name) => name === new URLSearchParams(window.location.search).get("event"));
+    const pickedEarly = !hasRun.current && shown !== FIRST_EVENT;
+    hasRun.current = true;
+    setEvent((now) => (pickedEarly ? shown : (asked ?? shown)) ?? now);
     setSpace((now) => (value("[data-choice=space] :checked") as Space) ?? now);
     setGuests((now) => Number(value("[type=range]") ?? now));
   }, []);
@@ -36,13 +45,15 @@ export function Planner({ intro, children }: { intro: React.ReactNode; children:
   function chooseEvent(next: EventType, byArrowKey: boolean) {
     setEvent(next);
     setChanged(true);
+    // The visitor has moved on from the event the link asked for.
+    if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
     // Arrow keys only pass over a choice, so they must not carry the visitor away.
     if (next === "other" && !byArrowKey) enquiry.current?.focus();
   }
 
   function planAnother() {
     choices.current?.querySelector<HTMLInputElement>("[data-choice=event] :checked")?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+    planner.current?.scrollIntoView();
   }
 
   function chooseSpace(next: Space) {
@@ -52,10 +63,9 @@ export function Planner({ intro, children }: { intro: React.ReactNode; children:
   }
 
   return (
-    <div data-light={light}>
-      <main>
+    <main data-light={light}>
         {intro}
-        <div className="mx-auto max-w-page lg:mt-4 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12 lg:px-8">
+        <div id="planner" ref={planner} className="mx-auto max-w-page lg:mt-4 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12 lg:px-8">
           <figure className="lg:sticky lg:top-12 lg:self-start">
             <div className="relative">
               <EventScene event={event} guests={guests} view={view} fade={changed} />
@@ -138,6 +148,11 @@ export function Planner({ intro, children }: { intro: React.ReactNode; children:
 
             <a
               href="#enquiry"
+              onClick={(e) => {
+                e.preventDefault();
+                enquiry.current?.scrollIntoView();
+                enquiry.current?.focus({ preventScroll: true });
+              }}
               className="mt-7 flex min-h-13 items-center justify-center bg-accent px-6 text-lg font-semibold text-on-accent active:translate-y-px"
             >
               {copy.ask}
@@ -146,8 +161,7 @@ export function Planner({ intro, children }: { intro: React.ReactNode; children:
             <EnquiryForm ref={enquiry} event={event} guests={guests} space={space} onAgain={planAnother} />
           </div>
         </div>
-      </main>
-      {children}
-    </div>
+        {children}
+    </main>
   );
 }

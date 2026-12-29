@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fillEnquiry, send, soon } from "./helpers";
 
-const entries = (page: Page) => page.getByRole("listitem");
+const entries = (page: Page) => page.getByRole("main").getByRole("listitem");
 const day = (page: Page, date: string) => page.locator(`td[data-date="${date}"]`);
 
 async function sendOne(page: Page, over: Parameters<typeof fillEnquiry>[1] = {}) {
@@ -67,7 +67,7 @@ test("opened directly", async ({ page }) => {
   await page.goto("/owner");
   await expect(entries(page)).toHaveCount(4);
   await expect(page.getByText("Plan an event first, and your enquiry will appear here.")).toBeVisible();
-  await expect(page.locator("[data-light]").last()).toHaveAttribute("data-light", "day");
+  await expect(page.getByRole("main")).toHaveAttribute("data-light", "day");
 });
 
 test("reaches the owner screen when storage is blocked", async ({ page }) => {
