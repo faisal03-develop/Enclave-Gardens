@@ -7,7 +7,7 @@ const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underli
 
 export function SiteFooter() {
   return (
-    <footer data-light="dusk">
+    <footer data-light="dusk" className="border-t border-line/50">
       <div className="mx-auto grid max-w-page gap-x-16 gap-y-8 px-4 py-12 md:grid-cols-[1fr_auto] lg:px-8 lg:py-16">
         <ul className="grid grid-cols-2 gap-x-8 sm:flex sm:flex-wrap">
           {site.links.map(({ href, text }) => (

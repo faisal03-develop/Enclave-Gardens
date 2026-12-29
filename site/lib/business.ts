@@ -26,7 +26,7 @@ export function checkedOn(): string {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  });
+  }).replaceAll(" ", "\u00a0"); // so the date never breaks across two lines
 }
 
 export { business };

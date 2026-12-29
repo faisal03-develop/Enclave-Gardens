@@ -691,18 +691,18 @@ export const eventPages: Record<EventSlug, EventPage>;
 
 **Consumes:** `eventPages`, `EventScene`, `lightFor`, `VisitDetails`
 
-- [ ] Add these tests:
+- [x] Add these tests:
   - `each event page shows its own event`: right headline, right drawing and right light, and its button opens the planner on that event
   - `spaces changes both drawings together`: choosing Market shows stalls in both
   - `the gallery is honest`: nine frames say "Your photo here", and the page has no `<img>`
   - `visit answers nothing it cannot know`: six questions, each with "The venue will answer this."
-- [ ] Run `npm run test:e2e`. Expected: FAIL
-- [ ] Build the pages. The four event pages are generated at build time, and an unknown name returns 404
-- [ ] On an event page the whole page takes its event's light. On cards, each card sets its own `data-light`, so dusk and day sit side by side
-- [ ] Several drawings can share a page, so make every SVG `id` in `SceneDefs` unique to its drawing
-- [ ] Vary the layouts. Weddings and Markets put the drawing on the left, Parties and Corporate on the right
-- [ ] Run `npm run test:e2e`. Expected: PASS
-- [ ] Commit: `git commit -m "Add the event, space, gallery and visit pages"`
+- [x] Run `npm run test:e2e`. Expected: FAIL
+- [x] Build the pages. The four event pages are generated at build time, and an unknown name returns 404
+- [x] On an event page the whole page takes its event's light. On cards, each card sets its own `data-light`, so dusk and day sit side by side
+- [x] Several drawings can share a page, so make every SVG `id` in `SceneDefs` unique to its drawing
+- [x] Vary the layouts. Weddings and Markets put the drawing on the left, Parties and Corporate on the right
+- [x] Run `npm run test:e2e`. Expected: PASS
+- [x] Commit: `git commit -m "Add the event, space, gallery and visit pages"`
 
 ### Task 9: Fill out Home
 

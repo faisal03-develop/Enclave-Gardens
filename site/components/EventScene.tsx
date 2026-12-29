@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { sceneLabel } from "@/content/copy";
 import { lightFor, sceneItems } from "@/lib/scene";
 import type { EventType } from "@/lib/types";
@@ -57,7 +58,7 @@ function StringLights({ from, to, sag, bulbs }: { from: Pole; to: Pole; sag: num
         const { x, y } = on((n + 0.5) / bulbs);
         return (
           <g key={n}>
-            <circle cx={x} cy={y + 4} r={10} fill="var(--s-bulb)" className="lit" opacity={0.25} />
+            <circle cx={x} cy={y + 4} r={10} fill="var(--s-bulb)" className="lit" fillOpacity={0.25} />
             <circle cx={x} cy={y + 4} r={4} fill="var(--s-bulb)" />
           </g>
         );
@@ -70,7 +71,7 @@ function StringLights({ from, to, sag, bulbs }: { from: Pole; to: Pole; sag: num
 function LightPools() {
   const { x, y } = at(5.7, 5.7);
   return [224, 150].map((size) => (
-    <ellipse key={size} cx={x} cy={y} rx={size} ry={size / 2} fill="var(--s-pool)" className="lit" opacity={0.24} />
+    <ellipse key={size} cx={x} cy={y} rx={size} ry={size / 2} fill="var(--s-pool)" className="lit" fillOpacity={0.24} />
   ));
 }
 
@@ -143,7 +144,7 @@ function Lamp({ x, top }: { x: number; top: number }) {
   return (
     <>
       <line x1={x} y1={top} x2={x} y2={y} stroke="var(--s-shade)" strokeWidth={2} />
-      <circle cx={x} cy={y + 14} r={26} fill="var(--s-bulb)" className="lit" opacity={0.2} />
+      <circle cx={x} cy={y + 14} r={26} fill="var(--s-bulb)" className="lit" fillOpacity={0.2} />
       <ellipse cx={x} cy={y + 14} rx={12} ry={6} fill="var(--s-bulb)" />
       <path d={`M${x - 16} ${y + 14}A16 16 0 0 1 ${x + 16} ${y + 14}Z`} fill="var(--s-shade)" />
     </>
@@ -163,7 +164,7 @@ function Hall({ children }: { children: React.ReactNode }) {
         </g>
       ))}
       {windows.map((n) => (
-        <Shape key={n} on={[[0.6, n + 0.5], [0.6, n + 2], [3.6, n + 2.4], [3.6, n + 0.9]].filter(([, r]) => r <= 12) as [number, number][]} fill="var(--s-daylight)" className="sunlit" opacity={0.5} />
+        <Shape key={n} on={[[0.6, n + 0.5], [0.6, n + 2], [3.6, n + 2.4], [3.6, n + 0.9]].filter(([, r]) => r <= 12) as [number, number][]} fill="var(--s-daylight)" className="sunlit" />
       ))}
       <LightPools />
       <Shape on={[[0, 0, WALL], [0, 12, WALL], [0, 12], [0, 0]]} fill="var(--s-wall-l)" />
@@ -191,13 +192,14 @@ export function EventScene({ event, guests, view, fade = false }: {
   /** Fade items in as they arrive. Off for the first view, so nothing waits to appear. */
   fade?: boolean;
 }) {
+  const id = useId();
   const Place = view === "garden" ? Garden : Hall;
   return (
     <svg viewBox="0 0 800 560" role="img" aria-label={sceneLabel(event, view, lightFor(event))} className="scene block w-full">
-      <SceneDefs />
+      <SceneDefs event={event} id={id} />
       <g key={view} className={fade ? "arrive" : undefined}>
         <Place>
-          <SceneItems items={sceneItems(event, guests)} event={event} fade={fade} />
+          <SceneItems items={sceneItems(event, guests)} event={event} id={id} fade={fade} />
         </Place>
       </g>
     </svg>

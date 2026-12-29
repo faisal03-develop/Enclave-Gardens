@@ -52,6 +52,7 @@
 
 [data-light="dusk"] {
   color-scheme: dark;
+  --lit: 1;
   --bg: #12261c;
   --card: #1b3527;
   --text: #fff4dc;
@@ -95,6 +96,7 @@
 
 [data-light="day"] {
   color-scheme: light;
+  --lit: 0;
   --bg: #f7faf2;
   --card: #ffffff;
   --text: #17271d;
@@ -235,9 +237,13 @@
     background: var(--accent);
   }
 
-  [data-light="day"] .lit,
-  [data-light="dusk"] .sunlit {
-    opacity: 0;
+  /* Set by the nearest light, so a dusk card can sit on a day page. */
+  .lit {
+    opacity: var(--lit);
+  }
+
+  .sunlit {
+    opacity: calc((1 - var(--lit)) / 2);
   }
 
   @media (prefers-reduced-motion: no-preference) {

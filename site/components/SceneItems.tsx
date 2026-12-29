@@ -79,35 +79,60 @@ function Stall({ canopy }: { canopy: string }) {
   );
 }
 
-/** Shapes used many times. They are drawn once here and placed with <use>. */
-export function SceneDefs() {
+const stallCanopies = ["var(--s-canopy-a)", "var(--s-canopy-b)", "var(--s-canopy-c)"];
+
+/**
+ * Shapes used many times. They are drawn once here and placed with <use>.
+ * `id` belongs to one drawing, because several drawings can share a page.
+ */
+export function SceneDefs({ event, id }: { event: EventType; id: string }) {
   const table = at(TABLE / 2, TABLE / 2, 28);
-  return (
-    <defs>
-      <g id="table-wedding">
-        <Table cloth="var(--s-cloth)" side="var(--s-cloth-side)">
-          <circle cx={table.x - 6} cy={table.y - 3} r={5} fill="var(--s-bloom-leaf)" />
-          <circle cx={table.x + 6} cy={table.y - 3} r={5} fill="var(--s-bloom-leaf)" />
-          <circle cx={table.x - 3} cy={table.y - 7} r={5} fill="var(--s-bloom)" />
-          <circle cx={table.x + 4} cy={table.y - 7} r={4.5} fill="var(--s-bloom-light)" />
-        </Table>
-      </g>
-      <g id="table-party">
-        <Table cloth="var(--s-party)" side="var(--s-party-side)">
-          <circle cx={table.x} cy={table.y - 7} r={12} fill="var(--s-bulb)" opacity={0.3} />
-          <path d={`M${table.x - 4} ${table.y}v-11h8v11z`} fill="var(--s-bulb)" />
-        </Table>
-      </g>
-      <g id="chair-row">
-        {Array.from({ length: 10 }, (_, n) => (
-          <g key={n} transform={moveTo(n < 5 ? 0.1 + n * 0.92 : 5.62 + (n - 5) * 0.92, 0.1)}><RowChair /></g>
-        ))}
-      </g>
-      <g id="stall-0"><Stall canopy="var(--s-canopy-a)" /></g>
-      <g id="stall-1"><Stall canopy="var(--s-canopy-b)" /></g>
-      <g id="stall-2"><Stall canopy="var(--s-canopy-c)" /></g>
-    </defs>
-  );
+  switch (event) {
+    case "wedding":
+      return (
+        <defs>
+          <g id={`${id}-table`}>
+            <Table cloth="var(--s-cloth)" side="var(--s-cloth-side)">
+              <circle cx={table.x - 6} cy={table.y - 3} r={5} fill="var(--s-bloom-leaf)" />
+              <circle cx={table.x + 6} cy={table.y - 3} r={5} fill="var(--s-bloom-leaf)" />
+              <circle cx={table.x - 3} cy={table.y - 7} r={5} fill="var(--s-bloom)" />
+              <circle cx={table.x + 4} cy={table.y - 7} r={4.5} fill="var(--s-bloom-light)" />
+            </Table>
+          </g>
+        </defs>
+      );
+    case "party":
+      return (
+        <defs>
+          <g id={`${id}-table`}>
+            <Table cloth="var(--s-party)" side="var(--s-party-side)">
+              <circle cx={table.x} cy={table.y - 7} r={12} fill="var(--s-bulb)" opacity={0.3} />
+              <path d={`M${table.x - 4} ${table.y}v-11h8v11z`} fill="var(--s-bulb)" />
+            </Table>
+          </g>
+        </defs>
+      );
+    case "corporate":
+      return (
+        <defs>
+          <g id={`${id}-chairs`}>
+            {Array.from({ length: 10 }, (_, n) => (
+              <g key={n} transform={moveTo(n < 5 ? 0.1 + n * 0.92 : 5.62 + (n - 5) * 0.92, 0.1)}><RowChair /></g>
+            ))}
+          </g>
+        </defs>
+      );
+    case "market":
+      return (
+        <defs>
+          {stallCanopies.map((canopy, n) => (
+            <g key={n} id={`${id}-stall-${n}`}><Stall canopy={canopy} /></g>
+          ))}
+        </defs>
+      );
+    case "other":
+      return null;
+  }
 }
 
 function WeddingArch() {
@@ -169,7 +194,7 @@ function OpenFloor({ item }: { item: SceneItem }) {
   );
 }
 
-function Item({ item, event }: { item: SceneItem; event: EventType }) {
+function Item({ item, event, id }: { item: SceneItem; event: EventType; id: string }) {
   switch (item.kind) {
     case "stage":
       return <Stage event={event} />;
@@ -183,18 +208,18 @@ function Item({ item, event }: { item: SceneItem; event: EventType }) {
         />
       );
     case "table":
-      return <use href={`#table-${event}`} transform={moveTo(item.col, item.row)} />;
+      return <use href={`#${id}-table`} transform={moveTo(item.col, item.row)} />;
     case "chairRow":
-      return <use href="#chair-row" transform={moveTo(item.col, item.row)} />;
+      return <use href={`#${id}-chairs`} transform={moveTo(item.col, item.row)} />;
     case "stall":
-      return <use href={`#stall-${Math.round(item.col / 2.8 + item.row / 4) % 3}`} transform={moveTo(item.col, item.row)} />;
+      return <use href={`#${id}-stall-${Math.round(item.col / 2.8 + item.row / 4) % 3}`} transform={moveTo(item.col, item.row)} />;
   }
 }
 
-export function SceneItems({ items, event, fade }: { items: SceneItem[]; event: EventType; fade: boolean }) {
+export function SceneItems({ items, event, id, fade }: { items: SceneItem[]; event: EventType; id: string; fade: boolean }) {
   return items.map((item) => (
     <g key={`${event}-${item.kind}-${item.col}-${item.row}`} data-kind={item.kind} className={fade ? "arrive" : undefined}>
-      <Item item={item} event={event} />
+      <Item item={item} event={event} id={id} />
     </g>
   ));
 }

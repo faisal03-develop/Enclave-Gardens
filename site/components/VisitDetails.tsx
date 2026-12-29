@@ -3,7 +3,7 @@ import { business, checkedOn, openingHours } from "@/lib/business";
 
 export function VisitDetails() {
   return (
-    <section aria-labelledby="visit" className="mx-auto max-w-page px-4 py-16 lg:px-8 lg:py-28">
+    <section aria-labelledby="visit" className="mx-auto max-w-page px-4 py-10 lg:px-8 lg:py-14">
       <h2 id="visit" className="font-display text-section">
         {copy.visit.heading}
       </h2>

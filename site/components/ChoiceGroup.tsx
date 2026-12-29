@@ -2,14 +2,23 @@
 
 import { useId, useRef } from "react";
 
-/** Radio buttons that look like blocks. `joined` sets them in one row that shares its borders. */
-export function ChoiceGroup<T extends string>({ name, question, options, chosen, onChoose, joined = false, className = "" }: {
+const layouts = {
+  /** As many to a line as fit. */
+  wrap: { group: "flex flex-wrap gap-2", option: "grow nth-[n+4]:min-w-[30%]" },
+  /** Three in one row that shares its borders. */
+  joined: { group: "grid grid-cols-3", option: "not-first:-ml-px" },
+  /** Two by two on phones, one row of four on wider screens. */
+  four: { group: "grid grid-cols-2 gap-2 sm:grid-cols-4", option: "" },
+};
+
+/** Radio buttons that look like blocks. */
+export function ChoiceGroup<T extends string>({ name, question, options, chosen, onChoose, layout = "wrap", className = "" }: {
   name: string;
   question: string;
   options: { value: T; text: string }[];
   chosen: T;
   onChoose: (value: T, byArrowKey: boolean) => void;
-  joined?: boolean;
+  layout?: keyof typeof layouts;
   className?: string;
 }) {
   // Next keeps earlier pages in the document, hidden, so each group needs a name of its own.
@@ -27,11 +36,11 @@ export function ChoiceGroup<T extends string>({ name, question, options, chosen,
       }}
     >
       <legend className="font-semibold">{question}</legend>
-      <div className={`mt-2 ${joined ? "grid grid-cols-3" : "flex flex-wrap gap-2"}`}>
+      <div className={`mt-2 ${layouts[layout].group}`}>
         {options.map(({ value, text }) => (
           <label
             key={value}
-            className={`relative flex min-h-11 cursor-pointer items-center justify-center border border-line bg-card px-3.5 text-center has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:z-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-text ${joined ? "not-first:-ml-px" : "grow nth-[n+4]:min-w-[30%]"}`}
+            className={`relative flex min-h-11 cursor-pointer items-center justify-center border border-line bg-card px-3.5 text-center has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:z-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-text ${layouts[layout].option}`}
           >
             <input
               type="radio"

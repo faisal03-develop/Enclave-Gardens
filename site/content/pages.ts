@@ -110,6 +110,12 @@ export const site = {
 /** A link to the planner with an event already chosen. */
 export const planHref = (event: EventType) => `/?event=${event}#planner`;
 
+export const notFoundPage = {
+  headline: "This page is not here",
+  line: "The link may be old. You can start again from the home page.",
+  link: "Go to the home page",
+};
+
 export const eventsPage = {
   headline: "What are you bringing together?",
   line: "Pick the closest one. You can change everything in the planner.",
