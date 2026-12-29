@@ -1,0 +1,19 @@
+{
+  "name": "Enclave Gardens Event Center",
+  "checked_on": "2026-12-29",
+  "phone": "+233234101088",
+  "phone_display": "+233 23 410 1088",
+  "address": "3a Justice E.P. Sowah Ave, Accra, Ghana",
+  "map_url": "https://www.google.com/maps/search/?api=1&query=Enclave%20Gardens%20Event%20Center%2C%203a%20Justice%20E.P.%20Sowah%20Ave%2C%20Accra%2C%20Ghana&query_place_id=ChIJD9LYIGGb3w8RfzbvWB2uBTI",
+  "timezone": "Africa/Accra",
+  "hours": {
+    "mon": [["09:00", "19:00"]],
+    "tue": [["09:00", "19:00"]],
+    "wed": [["09:00", "19:00"]],
+    "thu": [["09:00", "19:00"]],
+    "fri": [["09:00", "19:00"]],
+    "sat": [["09:00", "19:00"]],
+    "sun": [["12:00", "15:00"]]
+  },
+  "google": { "rating": 4.5, "reviews": 478 }
+}
