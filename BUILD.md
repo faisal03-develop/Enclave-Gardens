@@ -708,16 +708,16 @@ export const eventPages: Record<EventSlug, EventPage>;
 
 **Files:** `app/page.tsx`, `components/HomeSections.tsx`, `e2e/pages.spec.ts`
 
-- [ ] Add these tests:
+- [x] Add these tests:
   - `home leads to every main page`: there are links to all four event pages, Spaces, Gallery and Visit
   - `what guests mention is sourced`: the list and its note are both visible
-- [ ] Run `npm run test:e2e`. Expected: FAIL
-- [ ] In `e2e/foundation.spec.ts`, check the address on `/visit` instead of Home, and allow the phone link to appear more than once
-- [ ] Build the sections in the order in section 5. The event cards show small drawings. The gallery section shows three frames
-- [ ] Load drawings below the first screen without slowing it. They are plain SVG from the server, with no script
-- [ ] Run `npm run test:e2e`. Expected: PASS
-- [ ] Take screenshots of every page at 390 px and 1440 px. Look for three near-identical sections in a row, and vary them
-- [ ] Commit: `git commit -m "Fill out the home page"`
+- [x] Run `npm run test:e2e`. Expected: FAIL
+- [x] In `e2e/foundation.spec.ts`, check the address on `/visit` instead of Home, and allow the phone link to appear more than once
+- [x] Build the sections in the order in section 5. The event cards show small drawings. The gallery section shows three frames
+- [x] Load drawings below the first screen without slowing it. They are plain SVG from the server, with no script
+- [x] Run `npm run test:e2e`. Expected: PASS
+- [x] Take screenshots of every page at 390 px and 1440 px. Look for three near-identical sections in a row, and vary them
+- [x] Commit: `git commit -m "Fill out the home page"`
 - [ ] **STOP.** Show Faisal all the pages before the final check
 
 ### Task 10: Final check and handover

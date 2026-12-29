@@ -192,7 +192,7 @@ export const homeSections = {
       "A team that helps during the event",
       "A quiet part of East Legon, near the airport and shops",
     ],
-    note: "From five Google reviews read on 29 December 2026, in our own words.",
+    note: "From five Google reviews read on 29\u00a0December\u00a02026, in our own words.",
   },
   gallery: { heading: "Your photos would go here", link: "See the gallery layout" },
   visit: {

@@ -1,7 +1,9 @@
+// Tests use the dev server. To test a production build instead, start one and give its address:
+// BASE_URL=http://localhost:3211 npm run test:e2e
 import { defineConfig } from "@playwright/test";
 
 // Not 3000: another project may already be running there.
-const url = "http://localhost:3210";
+const url = process.env.BASE_URL ?? "http://localhost:3210";
 
 export default defineConfig({
   testDir: "e2e",

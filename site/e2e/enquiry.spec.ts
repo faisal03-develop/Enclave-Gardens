@@ -55,10 +55,11 @@ test("a double tap sends once", async ({ page }) => {
 
 test("nothing leaves the browser", async ({ page }) => {
   const elsewhere: string[] = [];
+  const { host } = new URL(page.url());
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (/^(https?|wss?):$/.test(url.protocol) && url.host !== "localhost:3210") elsewhere.push(request.url());
-    if (request.method() !== "GET" && url.host === "localhost:3210" && !url.pathname.startsWith("/__nextjs")) elsewhere.push(`${request.method()} ${request.url()}`);
+    if (/^(https?|wss?):$/.test(url.protocol) && url.host !== host) elsewhere.push(request.url());
+    if (request.method() !== "GET" && url.host === host && !url.pathname.startsWith("/__nextjs")) elsewhere.push(`${request.method()} ${request.url()}`);
   });
   await page.reload();
   await choose(page, "Market");
@@ -91,7 +92,7 @@ test("sending before the script loads puts nothing in the address", async ({ pag
   await page.getByLabel("Your name").fill("Ama");
   await send(page).click();
   await page.waitForTimeout(300);
-  expect(page.url()).toBe("http://localhost:3210/");
+  expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe("/");
   release();
   await expect(page.getByLabel("Date", { exact: true })).toHaveAttribute("max", /^\d{4}-\d{2}-\d{2}$/);
   await expect(page.getByLabel("Your name")).toHaveValue("Ama");

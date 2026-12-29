@@ -1,5 +1,5 @@
+import { HomeSections } from "@/components/HomeSections";
 import { Planner } from "@/components/Planner";
-import { VisitDetails } from "@/components/VisitDetails";
 import { copy } from "@/content/copy";
 
 export default function Home() {
@@ -7,12 +7,13 @@ export default function Home() {
     <Planner
       intro={
         <div className="mx-auto max-w-page px-4 pt-4 lg:px-8 lg:pt-6">
-          <h1 className="font-display text-headline">{copy.headline}</h1>
+          {/* Two lines on phones from the start, so nothing jumps when the font arrives. */}
+          <h1 className="font-display text-headline max-sm:max-w-[7.5em]">{copy.headline}</h1>
           <p className="mt-2 text-quiet">{copy.line}</p>
         </div>
       }
     >
-      <VisitDetails />
+      <HomeSections />
     </Planner>
   );
 }

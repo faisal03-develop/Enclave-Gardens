@@ -16,9 +16,20 @@ Private. Decisions, open questions and what is a sample. Never published.
 | 3 | Choices made before the script loads are read once it does | On a slow phone the slider moved but the drawing did not |
 | 3 | The concept label keeps one dark colour in both lights | It must stay easy to notice, and it sits outside the part that changes |
 | 3 | Hallmark gate 80 (no drawn illustration) is waived, and its gate 48 lines are expected | The drawing is the approved idea, and the two colour sets live under `[data-light]` as section 4 asks |
+| 5 | Date, name and phone keep their own values in the page, and are read on sending | Nothing typed is lost if the event changes or the script loads late |
+| 6 | The owner calendar has buttons for the previous and next month | A date can be up to two years ahead |
+| 6 | A clash warning is hidden once an enquiry is declined | It no longer matters then |
+| 7 | The header and footer stay in the dusk colours on every page | They stay steady while the page changes light |
+| 8 | `proxy.ts` checks the event name before the page is sent | Without it an unknown event answered 200 in production, not 404. The development server hid this |
+| 8 | A short "This page is not here" page was added. Its text is not in `BUILD.md` | The framework's own page did not match the site |
+| 9 | Run the browser tests against a production build before showing anyone: `BASE_URL=http://localhost:3211 npm run test:e2e`, with that build running | It is faster and finds faults the development server hides |
 
-Screenshots are in `docs/screens/`. `all-390.png` and `all-1440.png` show every event in both spaces. `full-300-guests.png` shows the fullest level.
+Every page is in `docs/screens/pages/`, on a phone (390) and on desktop (1440). `all-390.png` and `all-1440.png` there show all of them.
+
+The first drawings are in `docs/screens/`. `all-390.png` and `all-1440.png` show every event in both spaces. `full-300-guests.png` shows the fullest level.
 
 ## Open questions
 
 See section 12 of `BUILD.md`.
+
+- "Clean washrooms" is on Home under "What guests mention", as section 5 says. Section 1 also lists washrooms among the reviewers' complaints. Faisal to decide whether to keep that line.

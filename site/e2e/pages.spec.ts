@@ -166,10 +166,37 @@ test("a second event page still sets the planner", async ({ page }) => {
   await page.getByRole("link", { name: "Plan a market" }).click();
   await expect(page.getByRole("radio", { name: "Market" })).toBeChecked();
   await page.getByRole("contentinfo").getByRole("link", { name: "Events" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("What are you bringing together?");
   await page.getByRole("link", { name: /^Parties/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Put the floor in the middle");
   await page.getByRole("link", { name: "Plan a party" }).click();
   await expect(page.getByRole("radio", { name: "Party" })).toBeChecked();
   await expect(page.locator("#planner:visible")).toBeInViewport();
   await expect(page.locator("main:visible")).toHaveAttribute("data-light", "dusk");
+});
+
+test("home leads to every main page", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  for (const href of ["/events/weddings", "/events/parties", "/events/corporate", "/events/markets", "/events", "/spaces", "/gallery", "/visit"]) {
+    await expect(main.locator(`a[href="${href}"]`), href).toBeVisible();
+  }
+  await expect(main.getByText("Your photo here", { exact: true })).toHaveCount(3);
+});
+
+test("what guests mention is sourced", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "What guests mention" });
+  await expect(section.getByRole("listitem")).toHaveCount(4);
+  await expect(section.getByText("From five Google reviews read on 29 December 2026, in our own words.")).toBeVisible();
+  await expect(section.getByText("4.5 on Google from 478 reviews, checked 29 December 2026")).toBeVisible();
+});
+
+test("cards keep their own light when the page changes", async ({ page }) => {
+  await page.goto("/");
+  await choose(page, "Market");
+  await expect(page.locator("main[data-light]")).toHaveAttribute("data-light", "day");
+  await expect(page.locator('main a[href="/events/weddings"]')).toHaveAttribute("data-light", "dusk");
+  await expect(page.locator('main a[href="/events/weddings"] .lit').first()).toHaveCSS("opacity", "1");
+  await expect(page.locator("#planner .lit").first()).toHaveCSS("opacity", "0");
 });
