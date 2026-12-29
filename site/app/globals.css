@@ -1,0 +1,106 @@
+/* Hallmark · direction: BUILD.md section 4 (locked by the client brief) · genre: editorial · job: enquire · nav: none, a two-page concept · footer: one credit line and one link */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the choices could crowd the drawing on a phone; the drawing runs edge to edge and the choices stay plain */
+/* Hallmark · waive 80 · the drawing is the approved idea of the page, and photos of the venue may not be used */
+@import "tailwindcss";
+
+/* Registered as colours so the whole page can fade between the two lights. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #12261c; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: #1b3527; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #fff4dc; }
+@property --quiet { syntax: "<color>"; inherits: true; initial-value: #d5cdb4; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #f2b84b; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #12261c; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #8fa695; }
+
+:root {
+  --label-bg: #0b1911;
+  --on-label: #fff4dc;
+}
+
+[data-light="dusk"] {
+  color-scheme: dark;
+  --bg: #12261c;
+  --card: #1b3527;
+  --text: #fff4dc;
+  --quiet: #d5cdb4;
+  --accent: #f2b84b;
+  --on-accent: #12261c;
+  --line: #8fa695;
+}
+
+[data-light="day"] {
+  color-scheme: light;
+  --bg: #f7faf2;
+  --card: #ffffff;
+  --text: #17271d;
+  --quiet: #4a5b4f;
+  --accent: #b3402a;
+  --on-accent: #ffffff;
+  --line: #6b7b70;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-quiet: var(--quiet);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-label: var(--label-bg);
+  --color-on-label: var(--on-label);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-young-serif), Georgia, serif;
+  --container-page: 75rem;
+  --text-headline: clamp(2.25rem, 8vw, 4.5rem);
+  --text-headline--line-height: 1.05;
+  --text-section: clamp(1.75rem, 5vw, 2.75rem);
+  --text-section--line-height: 1.1;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 3.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--label-bg);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-synthesis: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  [data-light] {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-light] {
+      transition-property: --bg, --card, --text, --quiet, --accent, --on-accent, --line;
+      transition-duration: 400ms;
+      transition-timing-function: ease-out;
+    }
+  }
+}

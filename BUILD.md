@@ -302,8 +302,8 @@ Anything that depends on today runs in a client component after mount, with a ne
 
 **Produces:** the types above, `copy`, both colour sets, `<ConceptLabel />`, `<VisitDetails />`
 
-- [ ] Run `git init` in the project folder if it has no repository, then run the setup. If the setup created a repository inside `site/`, ask Faisal before removing it
-- [ ] Write `e2e/foundation.spec.ts`:
+- [x] Run `git init` in the project folder if it has no repository, then run the setup. If the setup created a repository inside `site/`, ask Faisal before removing it
+- [x] Write `e2e/foundation.spec.ts`:
 
 ```ts
 test("home is labelled, hidden from search and shows the right facts", async ({ page }) => {
@@ -316,10 +316,10 @@ test("home is labelled, hidden from search and shows the right facts", async ({ 
 });
 ```
 
-- [ ] Run `npm run test:e2e`. Expected: FAIL, because the label is missing
-- [ ] Build the layout, fonts, colour sets, copy, label, visit details and footer
-- [ ] Run `npm run test:e2e && npm run lint && npm run build`. Expected: all pass
-- [ ] Commit: `git commit -m "Set up the concept site"`
+- [x] Run `npm run test:e2e`. Expected: FAIL, because the label is missing
+- [x] Build the layout, fonts, colour sets, copy, label, visit details and footer
+- [x] Run `npm run test:e2e && npm run lint && npm run build`. Expected: all pass
+- [x] Commit: `git commit -m "Set up the concept site"`
 
 ### Task 2: Scene rules
 
