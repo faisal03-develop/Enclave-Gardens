@@ -641,7 +641,7 @@ test("saving survives blocked storage", () => {
 
 **Consumes:** Task 4
 
-- [ ] Write `e2e/owner.spec.ts` with these tests:
+- [x] Write `e2e/owner.spec.ts` with these tests:
   - `my enquiry is waiting`: after sending one on Home, it is first in the list and says "Just now, from this browser"
   - `holding a date marks the calendar`: "Hold date" changes the status to Held, and the calendar day says Held
   - `undo returns to new`: the status is New, and the day is no longer marked
@@ -650,11 +650,11 @@ test("saving survives blocked storage", () => {
   - `reset clears my enquiry`: only the four samples remain
   - `opened directly`: it shows the samples and "Plan an event first, and your enquiry will appear here."
   - `long text wraps`: with a name of 200 letters and no spaces, there is no sideways scroll at 360 px
-- [ ] Run `npm run test:e2e`. Expected: FAIL
-- [ ] Build the list and calendar. On phones the list comes first and the calendar second
-- [ ] Run `npm run test:e2e`. Expected: PASS
-- [ ] Take screenshots at 390 px and 1440 px, and fix what looks wrong
-- [ ] Commit: `git commit -m "Add the sample owner screen"`
+- [x] Run `npm run test:e2e`. Expected: FAIL
+- [x] Build the list and calendar. On phones the list comes first and the calendar second
+- [x] Run `npm run test:e2e`. Expected: PASS
+- [x] Take screenshots at 390 px and 1440 px, and fix what looks wrong
+- [x] Commit: `git commit -m "Add the sample owner screen"`
 
 ### Task 7: Header, footer and page frame
 
