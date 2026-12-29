@@ -12,6 +12,12 @@ Private. Decisions, open questions and what is a sample. Never published.
 | 1 | Browser tests run on port 3210 | Another project on this computer uses port 3000 |
 | 1 | The owner link in the footer is added in Task 6 | Before that it would open a page that does not exist |
 | 1 | BUILD.md section 4 replaces the theme the Hallmark skill would deal | The design was already approved |
+| 3 | Arrow keys can pass over "Something else" without jumping to the enquiry. A tap, click or Space still jumps | Otherwise a keyboard user is carried away while only looking through the choices |
+| 3 | Choices made before the script loads are read once it does | On a slow phone the slider moved but the drawing did not |
+| 3 | The concept label keeps one dark colour in both lights | It must stay easy to notice, and it sits outside the part that changes |
+| 3 | Hallmark gate 80 (no drawn illustration) is waived, and its gate 48 lines are expected | The drawing is the approved idea, and the two colour sets live under `[data-light]` as section 4 asks |
+
+Screenshots are in `docs/screens/`. `all-390.png` and `all-1440.png` show every event in both spaces. `full-300-guests.png` shows the fullest level.
 
 ## Open questions
 

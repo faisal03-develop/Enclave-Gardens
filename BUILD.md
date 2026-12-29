@@ -337,7 +337,7 @@ export function project(col: number, row: number): { x: number; y: number };
 
 `project` is `x = 400 + (col - row) * 28` and `y = 150 + (col + row) * 14`. The floor then spans x 64 to 736 and y 150 to 486.
 
-- [ ] Write the tests:
+- [x] Write the tests:
 
 ```ts
 test("light follows the event", () => {
@@ -379,10 +379,10 @@ test("project maps the floor corners", () => {
 });
 ```
 
-- [ ] Run `npm test`. Expected: FAIL, because the functions do not exist
-- [ ] Implement `lib/scene.ts`. Use fixed positions for each event, ordered so that a higher level adds items and never moves the earlier ones
-- [ ] Run `npm test`. Expected: PASS
-- [ ] Commit: `git commit -m "Add the scene rules"`
+- [x] Run `npm test`. Expected: FAIL, because the functions do not exist
+- [x] Implement `lib/scene.ts`. Use fixed positions for each event, ordered so that a higher level adds items and never moves the earlier ones
+- [x] Run `npm test`. Expected: PASS
+- [x] Commit: `git commit -m "Add the scene rules"`
 
 ### Task 3: The drawing and the choices
 
@@ -392,7 +392,7 @@ test("project maps the floor corners", () => {
 
 **Produces:** `<Planner />`, and `<EventScene event={EventType} guests={number} view={"garden" | "hall"} />`, which puts `data-kind` on every drawn item
 
-- [ ] Write `e2e/scene.spec.ts` with these tests:
+- [x] Write `e2e/scene.spec.ts` with these tests:
   - `opens at dusk with a wedding`: `[data-light]` is `dusk`, and there are 6 `[data-kind="table"]`
   - `market turns the page to day`: after choosing Market, `[data-light]` is `day`, there are 6 `[data-kind="stall"]`, and no table
   - `more guests fill the space`: setting the slider to 320 gives 12 tables and the text "300+ guests"
@@ -400,11 +400,11 @@ test("project maps the floor corners", () => {
   - `something else goes to the enquiry`: its choice moves focus to `#enquiry`
   - `works by keyboard`: Tab and arrow keys can change event, guests and space
   - `fits a small phone`: at 360 px, `document.documentElement.scrollWidth` is at most 360
-- [ ] Run `npm run test:e2e`. Expected: FAIL
-- [ ] Draw the garden, the hall and every item. Build the choices as real radio groups and a range input. Add an empty `<section id="enquiry" tabIndex={-1}>` with its heading for Task 5
-- [ ] Run `npm run test:e2e`. Expected: PASS
-- [ ] Save screenshots of all five events in both spaces, at 390 px and 1440 px, in `docs/screens/`. Study them. Tables must read as tables on a phone, and dusk must feel warm, not muddy
-- [ ] Commit: `git commit -m "Draw the space"`
+- [x] Run `npm run test:e2e`. Expected: FAIL
+- [x] Draw the garden, the hall and every item. Build the choices as real radio groups and a range input. Add an empty `<section id="enquiry" tabIndex={-1}>` with its heading for Task 5
+- [x] Run `npm run test:e2e`. Expected: PASS
+- [x] Save screenshots of all five events in both spaces, at 390 px and 1440 px, in `docs/screens/`. Study them. Tables must read as tables on a phone, and dusk must feel warm, not muddy
+- [x] Commit: `git commit -m "Draw the space"`
 - [ ] **STOP.** Show Faisal the screenshots and how to open the page. Continue only after he says yes
 
 ### Task 4: Enquiry, booking and saving rules

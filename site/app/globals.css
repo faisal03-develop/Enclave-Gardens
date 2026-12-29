@@ -1,6 +1,6 @@
 /* Hallmark · direction: BUILD.md section 4 (locked by the client brief) · genre: editorial · job: enquire · nav: none, a two-page concept · footer: one credit line and one link */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the choices could crowd the drawing on a phone; the drawing runs edge to edge and the choices stay plain */
-/* Hallmark · waive 80 · the drawing is the approved idea of the page, and photos of the venue may not be used */
+/* Hallmark · waive 80 · the drawing is the product on this page, a control the visitor sets up · BUILD.md section 4 approves this drawing, and photos of the venue may not be used */
 @import "tailwindcss";
 
 /* Registered as colours so the whole page can fade between the two lights. */
@@ -15,6 +15,39 @@
 :root {
   --label-bg: #0b1911;
   --on-label: #fff4dc;
+
+  /* Drawing: things that only appear in one light. */
+  --s-shadow: #0d1f14;
+  --s-cloth: #fff1d2;
+  --s-cloth-side: #e6c18a;
+  --s-party: #e27a4c;
+  --s-party-side: #b25232;
+  --s-chair: #f0cf97;
+  --s-chair-dark: #b98348;
+  --s-chair-back: #dcae6b;
+  --s-bloom: #e98a6d;
+  --s-bloom-light: #fff4dc;
+  --s-bloom-leaf: #5f8a4e;
+  --s-runner: #f3d9a4;
+  --s-check-a: #f4c767;
+  --s-check-b: #a5602f;
+  --s-check-side: #7c4522;
+  --s-seat: #c4553b;
+  --s-seat-dark: #8f3823;
+  --s-screen: #ffffff;
+  --s-post: #7a5a3e;
+  --s-counter: #e3c598;
+  --s-counter-l: #c79f6b;
+  --s-counter-r: #a88050;
+  --s-canvas: #fffaf0;
+  --s-canopy-a: #c4553b;
+  --s-canopy-b: #e3a838;
+  --s-canopy-c: #3f7d5c;
+  --s-goods-a: #e3a838;
+  --s-goods-b: #c4553b;
+  --s-goods-c: #5e9450;
+  --s-pool: #ffd980;
+  --s-daylight: #fff8e4;
 }
 
 [data-light="dusk"] {
@@ -26,6 +59,38 @@
   --accent: #f2b84b;
   --on-accent: #12261c;
   --line: #8fa695;
+
+  --s-grass-a: #3d7046;
+  --s-grass-b: #457b4d;
+  --s-soil-l: #5a3f2a;
+  --s-soil-r: #452f1f;
+  --s-hedge: #3a6340;
+  --s-hedge-l: #2c4f34;
+  --s-hedge-r: #234229;
+  --s-leaf: #2f5a3b;
+  --s-leaf-lit: #47744a;
+  --s-trunk: #5b4029;
+  --s-pole: #8a6a45;
+  --s-wire: #8a7a58;
+  --s-bulb: #ffd27a;
+  --s-stage: #b67c48;
+  --s-stage-l: #8a5a33;
+  --s-stage-r: #6e4526;
+  --s-kit: #4a3a33;
+  --s-kit-l: #372a25;
+  --s-kit-r: #291f1b;
+  --s-floor: #7a4d30;
+  --s-floor-line: #6b4229;
+  --s-base-l: #55341f;
+  --s-base-r: #432817;
+  --s-wall-l: #96623f;
+  --s-wall-r: #a8714a;
+  --s-wall-top: #5e3b25;
+  --s-frame: #5e3b25;
+  --s-sky: #33496a;
+  --s-horizon: #e58f52;
+  --s-shade: #3b2a1e;
+  --s-beam: #4a2e1c;
 }
 
 [data-light="day"] {
@@ -37,6 +102,38 @@
   --accent: #b3402a;
   --on-accent: #ffffff;
   --line: #6b7b70;
+
+  --s-grass-a: #a9cf86;
+  --s-grass-b: #b5d994;
+  --s-soil-l: #b48b62;
+  --s-soil-r: #94704c;
+  --s-hedge: #78ab66;
+  --s-hedge-l: #629654;
+  --s-hedge-r: #528347;
+  --s-leaf: #74ab63;
+  --s-leaf-lit: #94c57e;
+  --s-trunk: #8c6747;
+  --s-pole: #8a6a45;
+  --s-wire: #85907f;
+  --s-bulb: #d9cfa8;
+  --s-stage: #dcbc90;
+  --s-stage-l: #bf9b6f;
+  --s-stage-r: #a58359;
+  --s-kit: #56655c;
+  --s-kit-l: #43524a;
+  --s-kit-r: #35423b;
+  --s-floor: #dabd95;
+  --s-floor-line: #cbab80;
+  --s-base-l: #b08a5e;
+  --s-base-r: #95734c;
+  --s-wall-l: #e6d8bd;
+  --s-wall-r: #f1e6d0;
+  --s-wall-top: #cdbb98;
+  --s-frame: #ffffff;
+  --s-sky: #bfe0ea;
+  --s-horizon: #a5cc97;
+  --s-shade: #56655c;
+  --s-beam: #b99a6e;
 }
 
 @theme inline {
@@ -91,6 +188,11 @@
     outline-offset: 3px;
   }
 
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
   [data-light] {
     background: var(--bg);
     color: var(--text);
@@ -102,5 +204,55 @@
       transition-duration: 400ms;
       transition-timing-function: ease-out;
     }
+  }
+}
+
+@layer components {
+  .slider {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    background: linear-gradient(to right, var(--accent) var(--filled), var(--line) var(--filled)) center / 100% 4px no-repeat;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 3px solid var(--bg);
+    background: var(--accent);
+  }
+
+  .slider::-moz-range-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    box-sizing: border-box;
+    border: 3px solid var(--bg);
+    border-radius: 0;
+    background: var(--accent);
+  }
+
+  [data-light="day"] .lit,
+  [data-light="dusk"] .sunlit {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scene * {
+      transition: fill 400ms ease-out, stroke 400ms ease-out, opacity 400ms ease-out;
+    }
+
+    .arrive {
+      animation: arrive 400ms ease-out;
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
   }
 }
