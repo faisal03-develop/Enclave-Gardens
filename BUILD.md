@@ -568,7 +568,7 @@ export function saveEnquiries(all: Enquiry[]): void;
 export function resetEnquiries(today: string): Enquiry[];
 ```
 
-- [ ] Write the tests. `ok` is a valid `Draft`: wedding, 120 guests, garden, `2027-02-20`, "Test", "+233 20 000 0000". `today` is `2027-01-12`. `enq(over)` builds an `Enquiry` from `ok`
+- [x] Write the tests. `ok` is a valid `Draft`: wedding, 120 guests, garden, `2027-02-20`, "Test", "+233 20 000 0000". `today` is `2027-01-12`. `enq(over)` builds an `Enquiry` from `ok`
 
 ```ts
 test("today is the date in Accra, not on the visitor's phone", () => {
@@ -612,10 +612,10 @@ test("saving survives blocked storage", () => {
 });
 ```
 
-- [ ] Run `npm test`. Expected: FAIL
-- [ ] Implement the three files. Treat saved text that is not valid JSON as empty
-- [ ] Run `npm test`. Expected: PASS
-- [ ] Commit: `git commit -m "Add enquiry and booking rules"`
+- [x] Run `npm test`. Expected: FAIL
+- [x] Implement the three files. Treat saved text that is not valid JSON as empty
+- [x] Run `npm test`. Expected: PASS
+- [x] Commit: `git commit -m "Add enquiry and booking rules"`
 
 ### Task 5: The enquiry
 
