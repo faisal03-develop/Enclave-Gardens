@@ -623,17 +623,17 @@ test("saving survives blocked storage", () => {
 
 **Consumes:** Tasks 3 and 4. A sent enquiry is saved first in the list, with `status: "new"` and `sample: false`
 
-- [ ] Write `e2e/enquiry.spec.ts` with these tests:
+- [x] Write `e2e/enquiry.spec.ts` with these tests:
   - `choices carry over`: Party, 200 guests and Hall appear in the summary line
   - `errors are shown and focused`: sending an empty form shows "Choose a date.", "Enter your name." and the phone error, with focus on the date
   - `changing the event keeps what was typed`: the name and phone remain after switching from Wedding to Market
   - `a double tap sends once`: double-clicking the send button saves one enquiry with `sample: false`
   - `nothing leaves the browser`: fail if any request during the whole flow goes to another origin
   - `the end screen is honest`: it shows "This is a demo. Nothing was sent to the venue." and a link to `/owner`
-- [ ] Run `npm run test:e2e`. Expected: FAIL
-- [ ] Build the form with real labels, `autocomplete` for name and phone, `inputmode="tel"`, and a native date input with `min` and `max`. Use Next's `Link` to `/owner`, so the in-memory copy survives
-- [ ] Run `npm run test:e2e`. Expected: PASS
-- [ ] Commit: `git commit -m "Add the sample enquiry"`
+- [x] Run `npm run test:e2e`. Expected: FAIL
+- [x] Build the form with real labels, `autocomplete` for name and phone, `inputmode="tel"`, and a native date input with `min` and `max`. Use Next's `Link` to `/owner`, so the in-memory copy survives
+- [x] Run `npm run test:e2e`. Expected: PASS
+- [x] Commit: `git commit -m "Add the sample enquiry"`
 
 ### Task 6: The owner screen
 

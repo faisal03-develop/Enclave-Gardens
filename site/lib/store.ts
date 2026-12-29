@@ -6,6 +6,7 @@ const KEY = "enclave-demo";
 // Storage can be blocked or full, so the latest list is also kept here.
 // It wins over storage, which may still hold an older list after a failed save.
 let memory: Enquiry[] | null = null;
+const listeners = new Set<() => void>();
 
 function readStorage(): Enquiry[] | null {
   try {
@@ -16,12 +17,18 @@ function readStorage(): Enquiry[] | null {
   }
 }
 
+function keep(all: Enquiry[]) {
+  memory = all;
+  listeners.forEach((listener) => listener());
+}
+
 export function loadEnquiries(today: string): Enquiry[] {
-  return memory ?? readStorage() ?? sampleEnquiries(today);
+  memory ??= readStorage() ?? sampleEnquiries(today);
+  return memory;
 }
 
 export function saveEnquiries(all: Enquiry[]): void {
-  memory = all;
+  keep(all);
   try {
     sessionStorage.setItem(KEY, JSON.stringify(all));
   } catch {
@@ -30,11 +37,18 @@ export function saveEnquiries(all: Enquiry[]): void {
 }
 
 export function resetEnquiries(today: string): Enquiry[] {
-  memory = null;
+  const samples = sampleEnquiries(today);
+  keep(samples);
   try {
     sessionStorage.removeItem(KEY);
   } catch {
     // Nothing was stored, so there is nothing to clear.
   }
-  return sampleEnquiries(today);
+  return samples;
+}
+
+/** Tells a screen when the list changes. Returns a function that stops it. */
+export function watchEnquiries(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
 }

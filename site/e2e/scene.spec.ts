@@ -25,7 +25,7 @@ test("market turns the page to day", async ({ page }) => {
 test("more guests fill the space", async ({ page }) => {
   await page.getByRole("slider").fill("320");
   await expect(items(page, "table")).toHaveCount(12);
-  await expect(page.getByText("300+ guests")).toBeVisible();
+  await expect(page.getByText("300+ guests", { exact: true })).toBeVisible();
 });
 
 test("both switches between scenes", async ({ page }) => {

@@ -1,4 +1,8 @@
-import type { EventType, Light, Space } from "@/lib/types";
+import type { FieldError } from "@/lib/enquiry";
+import { guestText } from "@/lib/scene";
+import type { Draft, EventType, Light, Space, Status } from "@/lib/types";
+
+export const spaceText: Record<Space, string> = { garden: "Garden", hall: "Hall", both: "Garden and hall" };
 
 // All text on the site, from section 5 of BUILD.md.
 // Phone, address, hours and rating figures come from data/business.json.
@@ -32,6 +36,39 @@ export const copy = {
   ask: "Ask about a date",
   enquiry: {
     heading: "Ask about a date",
+    otherEvent: "What are you planning?",
+    date: "Date",
+    name: "Your name",
+    phone: "Phone number",
+    submit: "Send sample enquiry",
+    doneHeading: "Your sample enquiry is ready",
+    doneLine: "This is a demo. Nothing was sent to the venue.",
+    doneButton: "See it on the owner's screen",
+    again: "Plan another event",
+    errors: {
+      event: "Tell us what you are planning.",
+      dateMissing: "Choose a date.",
+      dateRange: "Choose a date from tomorrow, up to two years ahead.",
+      name: "Enter your name.",
+      phone: "Enter a phone number with 8 to 15 digits.",
+    } satisfies Record<FieldError, string>,
+  },
+  owner: {
+    title: "Enquiries, a sample owner screen",
+    heading: "Enquiries",
+    line: "A sample of what the venue could see. Nothing here is a real booking.",
+    own: "Just now, from this browser",
+    sample: "Sample",
+    statuses: { new: "New", held: "Held", booked: "Booked", declined: "Declined" } satisfies Record<Status, string>,
+    actions: { hold: "Hold date", confirm: "Confirm booking", decline: "Decline", undo: "Undo" },
+    clash: (space: Space, status: Status) =>
+      `The ${spaceText[space].toLowerCase()} ${space === "both" ? "are" : "is"} already ${status} on this date. You can still continue.`,
+    none: "Plan an event first, and your enquiry will appear here.",
+    calendar: "Dates",
+    previousMonth: "Previous month",
+    nextMonth: "Next month",
+    reset: "Clear and start again",
+    back: "Back to the website",
   },
   visit: {
     heading: "Visit or call",
@@ -45,6 +82,16 @@ export const copy = {
     owner: "Owner screen (sample)",
   },
 };
+
+/** The event in words. Empty for "Something else" until the visitor types it. */
+export const eventText = (draft: Pick<Draft, "eventType" | "otherEvent">) =>
+  draft.eventType === "other" ? draft.otherEvent.trim() : copy.event.choices[draft.eventType];
+
+/** For example "Party, about 200 guests, garden and hall". */
+export function summaryLine(draft: Pick<Draft, "eventType" | "otherEvent" | "guests" | "space">): string {
+  const [first, ...rest] = [eventText(draft), guestText(draft.guests), spaceText[draft.space]].filter(Boolean);
+  return [first, ...rest.map((part) => part.charAt(0).toLowerCase() + part.slice(1))].join(", ");
+}
 
 const setFor: Record<EventType, string> = {
   wedding: " set for a wedding",
