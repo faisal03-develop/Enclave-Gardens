@@ -43,7 +43,7 @@ export default async function EventTypePage({ params }: PageProps<"/events/[slug
           className={`grid items-center gap-x-12 gap-y-4 pt-2 ${drawingRight ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"}`}
         >
           <div className={`px-4 lg:px-0 ${drawingRight ? "" : "lg:order-last"}`}>
-            <h1 className="font-display text-[clamp(2.25rem,8vw,3.75rem)] leading-[1.05]">{page.headline}</h1>
+            <h1 className="font-display text-[clamp(min(2.25rem,16vw),8vw,3.75rem)] leading-[1.05]">{page.headline}</h1>
             <p className="mt-4 text-lg text-quiet">{page.line}</p>
           </div>
           <SceneSwitch event={page.event} guests={200} />

@@ -63,41 +63,44 @@ export function MonthCalendar({ month, today, enquiries, onMonth }: {
           {step(1, copy.owner.nextMonth, "m7.5 4 6 6-6 6")}
         </div>
       </div>
-      <table aria-labelledby={`${id}-month`} className="mt-1 w-full table-fixed border-collapse">
-        <thead>
-          <tr>
-            {weekdays.map((name) => (
-              <th key={name} scope="col" abbr={name} className="pb-2 text-left text-[0.9375rem] font-normal text-quiet">
-                {name.slice(0, 3)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {weeksOf(month).map((week, n) => (
-            <tr key={n}>
-              {week.map((day, i) => {
-                const status = day && statusOn(day);
-                return (
-                  <td
-                    key={i}
-                    data-date={day ?? undefined}
-                    aria-current={day === today ? "date" : undefined}
-                    className={`h-14 border border-line/40 px-0.5 py-0.5 align-top sm:px-1 tabular-nums aria-[current=date]:font-bold aria-[current=date]:underline aria-[current=date]:underline-offset-4 ${
-                      status === "booked" ? "bg-accent text-on-accent" : status === "held" ? "bg-card outline-2 -outline-offset-2 outline-accent" : ""
-                    }`}
-                  >
-                    {day && Number(day.slice(8))}
-                    {status && (
-                      <span className="block text-[0.6875rem] leading-4 font-semibold sm:text-[0.75rem]">{copy.owner.statuses[status]}</span>
-                    )}
-                  </td>
-                );
-              })}
+      {/* Only very large text needs more width than there is. Then the dates scroll, not the page. */}
+      <div data-scrolls className="mt-1 overflow-x-auto">
+        <table aria-labelledby={`${id}-month`} className="w-full min-w-72 table-fixed border-collapse">
+          <thead>
+            <tr>
+              {weekdays.map((name) => (
+                <th key={name} scope="col" abbr={name} className="pb-2 text-left text-[0.9375rem] font-normal text-quiet">
+                  {name.slice(0, 3)}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {weeksOf(month).map((week, n) => (
+              <tr key={n}>
+                {week.map((day, i) => {
+                  const status = day && statusOn(day);
+                  return (
+                    <td
+                      key={i}
+                      data-date={day ?? undefined}
+                      aria-current={day === today ? "date" : undefined}
+                      className={`h-14 border border-line/40 px-0.5 py-0.5 align-top sm:px-1 tabular-nums aria-[current=date]:font-bold aria-[current=date]:underline aria-[current=date]:underline-offset-4 ${
+                        status === "booked" ? "bg-accent text-on-accent" : status === "held" ? "bg-card outline-2 -outline-offset-2 outline-accent" : ""
+                      }`}
+                    >
+                      {day && Number(day.slice(8))}
+                      {status && (
+                        <span className="block text-[0.6875rem] leading-4 font-semibold sm:text-[0.75rem]">{copy.owner.statuses[status]}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

@@ -145,7 +145,7 @@ export function Planner({ intro, children }: { intro: React.ReactNode; children:
               enquiry.current?.scrollIntoView();
               enquiry.current?.focus({ preventScroll: true });
             }}
-            className="mt-7 flex min-h-13 items-center justify-center bg-accent px-6 text-lg font-semibold text-on-accent active:translate-y-px"
+            className="mt-7 flex min-h-13 items-center justify-center bg-accent px-6 text-center text-lg font-semibold text-on-accent active:translate-y-px"
           >
             {copy.ask}
           </a>

@@ -3,7 +3,7 @@ import { copy } from "@/content/copy";
 import { site } from "@/content/pages";
 import { business } from "@/lib/business";
 
-const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
+const link = "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline";
 
 export function SiteFooter() {
   return (

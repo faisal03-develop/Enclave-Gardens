@@ -200,3 +200,69 @@ test("cards keep their own light when the page changes", async ({ page }) => {
   await expect(page.locator('main a[href="/events/weddings"] .lit').first()).toHaveCSS("opacity", "1");
   await expect(page.locator("#planner .lit").first()).toHaveCSS("opacity", "0");
 });
+
+test.describe("tablet", () => {
+  test.use({ viewport: { width: 768, height: 1024 } });
+  test("the header and the phone number stay on one line", async ({ page }) => {
+    await page.goto("/");
+    const events = await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Events" }).boundingBox();
+    const plan = await page.getByRole("banner").getByRole("link", { name: "Plan your event" }).boundingBox();
+    expect(Math.abs(events!.y + events!.height / 2 - plan!.y - plan!.height / 2)).toBeLessThan(4);
+    const name = await page.getByRole("banner").getByRole("link", { name: "Enclave Gardens Event Center" }).locator("span").boundingBox();
+    expect(name!.height, "the name takes two lines at most").toBeLessThan(50);
+    const phone = await page.getByRole("main").getByRole("link", { name: "+233 23 410 1088" }).boundingBox();
+    expect(phone!.height).toBeLessThan(70);
+  });
+});
+
+test("headings never skip a level", async ({ page }) => {
+  for (const path of allPages) {
+    await page.goto(path);
+    if (path === "/owner") await expect(page.getByText("Sample customer 1")).toBeVisible();
+    const levels = await page.evaluate(() => [...document.querySelectorAll("h1, h2, h3")].filter((e) => e.checkVisibility()).map((e) => Number(e.tagName[1])));
+    expect(levels.every((level, n) => level <= (levels[n - 1] ?? 0) + 1), `${path} ${levels}`).toBe(true);
+  }
+});
+
+test("every link and button is big enough to tap", async ({ page }) => {
+  for (const path of allPages) {
+    await page.goto(path);
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll("a[href], button, summary")]
+        .filter((e) => e.checkVisibility())
+        .map((e) => ({ text: e.textContent, box: e.getBoundingClientRect() }))
+        .filter(({ box }) => box.width < 43.5 || box.height < 43.5)
+        .map(({ text }) => text),
+    );
+    expect(small, path).toEqual([]);
+  }
+});
+
+test("text at twice the size is not cut off", async ({ page }) => {
+  for (const path of allPages) {
+    await page.goto(path);
+    if (path === "/owner") await expect(page.getByText("Sample customer 1")).toBeVisible();
+    await page.addStyleTag({ content: "html { font-size: 200% !important }" });
+    const cut = await page.evaluate(() => {
+      const width = document.documentElement.clientWidth;
+      return [...document.querySelectorAll("h1, h2, h3, p, a, label, legend, li, th, td")]
+        .filter((e) => e.checkVisibility() && !e.closest("svg"))
+        .filter((e) => {
+          const scrolls = e.closest("[data-scrolls]");
+          return (!scrolls && e.getBoundingClientRect().right > width + 1) || (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline");
+        })
+        .map((e) => `${e.tagName} ${e.textContent?.slice(0, 30)}`);
+    });
+    expect(cut, path).toEqual([]);
+  }
+});
+
+test("the date field shows focus on every part of it", async ({ page }) => {
+  await page.goto("/");
+  const date = page.getByLabel("Date", { exact: true });
+  await date.focus();
+  for (let part = 0; part < 4; part++) {
+    await expect(date).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Tab");
+  }
+});

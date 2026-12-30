@@ -718,18 +718,18 @@ export const eventPages: Record<EventSlug, EventPage>;
 - [x] Run `npm run test:e2e`. Expected: PASS
 - [x] Take screenshots of every page at 390 px and 1440 px. Look for three near-identical sections in a row, and vary them
 - [x] Commit: `git commit -m "Fill out the home page"`
-- [ ] **STOP.** Show Faisal all the pages before the final check
+- [x] **STOP.** Show Faisal all the pages before the final check
 
 ### Task 10: Final check and handover
 
-- [ ] Check 360, 390, 768 and 1440 px, and 200% zoom: no sideways scroll, cut-off text or covered buttons
-- [ ] Complete the whole flow with the keyboard only, then once with reduced motion on
-- [ ] Compare every fact on screen with section 1, and every sentence with section 5
-- [ ] Run `npm test && npm run test:e2e && npm run lint && npm run build`. Expected: all pass with no warnings you caused
-- [ ] Run Lighthouse on the production build (`npm run start`) for Home, one event page, Spaces and `/owner`. Record the scores in `NOTES.md`
-- [ ] Save final screenshots in `docs/screens/`, and finish `NOTES.md`: what was built, decisions made, what is a sample
-- [ ] Commit: `git commit -m "Finish the concept"`
-- [ ] Tell Faisal it is ready, how to open it (`cd site && npm run dev`, then http://localhost:3000), and ask whether to deploy
+- [x] Check 360, 390, 768 and 1440 px, and 200% zoom: no sideways scroll, cut-off text or covered buttons
+- [x] Complete the whole flow with the keyboard only, then once with reduced motion on
+- [x] Compare every fact on screen with section 1, and every sentence with section 5
+- [x] Run `npm test && npm run test:e2e && npm run lint && npm run build`. Expected: all pass with no warnings you caused
+- [x] Run Lighthouse on the production build (`npm run start`) for Home, one event page, Spaces and `/owner`. Record the scores in `NOTES.md`
+- [x] Save final screenshots in `docs/screens/`, and finish `NOTES.md`: what was built, decisions made, what is a sample
+- [x] Commit: `git commit -m "Finish the concept"`
+- [x] Tell Faisal it is ready, how to open it (`cd site && npm run dev`, then http://localhost:3000), and ask whether to deploy
 
 ## 10. Done means
 

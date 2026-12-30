@@ -23,6 +23,31 @@ Private. Decisions, open questions and what is a sample. Never published.
 | 8 | `proxy.ts` checks the event name before the page is sent | Without it an unknown event answered 200 in production, not 404. The development server hid this |
 | 8 | A short "This page is not here" page was added. Its text is not in `BUILD.md` | The framework's own page did not match the site |
 | 9 | Run the browser tests against a production build before showing anyone: `BASE_URL=http://localhost:3211 npm run test:e2e`, with that build running | It is faster and finds faults the development server hides |
+| 10 | With text at double size, event cards put the words below the drawing, and the owner calendar scrolls inside its own box | The text was cut off or ran together. At normal size nothing changes |
+| 10 | On tablets the venue name takes two lines | It keeps the header on one row |
+
+## What was built
+
+Ten pages from section 5, a "not found" page, the planner, a sample enquiry, and a sample owner screen with a calendar. Nothing is sent anywhere. An enquiry stays in the visitor's own browser tab.
+
+**What is a sample:** the four "Sample customer" enquiries and their dates, the gallery frames, and every drawing. None of it describes the real venue.
+
+## Final check, 30 December 2026
+
+| Lighthouse, mobile, production build | Performance | Accessibility | Best practices | Main content |
+| --- | --- | --- | --- | --- |
+| Home | 100 | 100 | 100 | 0.9 s |
+| Weddings | 100 | 100 | 100 | 0.9 s |
+| Spaces | 100 | 100 | 100 | 0.8 s |
+| Owner screen | 100 | 100 | 100 | 0.8 s |
+
+These are lab scores from this computer. The SEO score was left out, because the site hides itself from search on purpose.
+
+Every page was checked at 320, 360, 390, 768 and 1440 px, at 200% zoom, and with text at double size. The whole flow was completed by keyboard only, with and without reduced motion. All page text was compared with `BUILD.md`.
+
+**Not checked:** a real phone, Safari or Firefox, and a real screen reader.
+
+## Screenshots
 
 Every page is in `docs/screens/pages/`, on a phone (390) and on desktop (1440). `all-390.png` and `all-1440.png` there show all of them.
 

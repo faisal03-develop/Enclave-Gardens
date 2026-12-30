@@ -86,7 +86,7 @@ export function HomeSections() {
       </section>
 
       <section aria-labelledby="home-visit" className={`${width} pb-20 lg:pb-28`}>
-        <div className="grid items-end gap-x-12 gap-y-6 border-t-2 border-text pt-8 md:grid-cols-2 lg:pt-10">
+        <div className="grid items-end gap-x-12 gap-y-6 border-t-2 border-text pt-8 md:grid-cols-[1fr_auto] lg:pt-10">
           <div>
             <h2 id="home-visit" className="font-display text-section">
               {text.visit.heading}
@@ -96,7 +96,7 @@ export function HomeSections() {
           <div className="flex flex-col items-start md:items-end">
             <a
               href={`tel:${business.phone}`}
-              className="inline-flex min-h-11 items-center text-[clamp(1.75rem,7vw,2.75rem)] leading-tight font-semibold tabular-nums underline decoration-accent decoration-2 underline-offset-8"
+              className="inline-flex min-h-11 items-center text-[clamp(1.75rem,7vw,2.75rem)] leading-tight font-semibold tabular-nums md:whitespace-nowrap underline decoration-accent decoration-2 underline-offset-8"
             >
               {business.phone_display}
             </a>

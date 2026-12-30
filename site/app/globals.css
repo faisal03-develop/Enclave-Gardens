@@ -151,7 +151,7 @@
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-display: var(--font-young-serif), Georgia, serif;
   --container-page: 75rem;
-  --text-headline: clamp(2.25rem, 8vw, 4.5rem);
+  --text-headline: clamp(min(2.25rem, 16vw), 8vw, 4.5rem); /* 16vw only matters when the visitor doubles the text size */
   --text-headline--line-height: 1.05;
   --text-section: clamp(1.75rem, 5vw, 2.75rem);
   --text-section--line-height: 1.1;
@@ -185,7 +185,9 @@
     text-wrap: pretty;
   }
 
-  :focus-visible {
+  /* The date field has parts of its own, and the last one is the calendar button. */
+  :focus-visible,
+  input[type="date"]:focus-within {
     outline: 3px solid var(--text);
     outline-offset: 3px;
   }

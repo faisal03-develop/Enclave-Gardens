@@ -26,7 +26,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-1 px-4 min-[380px]:gap-x-2 py-2 md:gap-x-7 lg:px-8 lg:py-3">
         <Link href="/" className="mr-auto flex min-h-11 items-center font-display text-[0.9375rem] leading-tight sm:text-lg lg:text-xl">
-          <span className="max-w-[8.5rem] sm:max-w-none">{business.name}</span>
+          <span className="max-w-[8.5rem] sm:max-w-none md:max-lg:max-w-[12rem]">{business.name}</span>
         </Link>
         <button
           ref={menu}
@@ -50,7 +50,7 @@ export function SiteHeader() {
                   href={href}
                   aria-current={path === href ? "page" : path.startsWith(`${href}/`) ? "true" : undefined}
                   onClick={() => setOpenOn(undefined)}
-                  className="flex min-h-12 items-center underline-offset-8 hover:text-accent aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-accent aria-[current]:decoration-2 max-md:border-t max-md:border-line/40 md:min-h-11"
+                  className="flex min-h-12 items-center underline-offset-8 hover:text-accent aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-accent aria-[current]:decoration-2 max-md:border-t max-md:border-line/40 md:min-h-11 md:min-w-11 md:justify-center"
                 >
                   {text}
                 </Link>

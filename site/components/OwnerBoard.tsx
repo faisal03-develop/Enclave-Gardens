@@ -42,9 +42,9 @@ function Entry({ enquiry, clash, onStatus }: {
   return (
     <li className={enquiry.sample ? "border-t border-line/50 py-6" : "mb-6 border-2 border-accent bg-card p-4 sm:p-5"}>
       <div className="flex items-start justify-between gap-4">
-        <h3 id={id} className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]">
+        <h2 id={id} className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]">
           {enquiry.name}
-        </h3>
+        </h2>
         <p className="flex shrink-0 items-center gap-2 font-semibold">
           <StatusMark status={status} />
           {text.statuses[status]}
@@ -116,7 +116,7 @@ export function OwnerBoard() {
         <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
           {text.back}
         </Link>
-        <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.05] outline-none">
+        <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[clamp(min(2.25rem,16vw),6vw,3.5rem)] leading-[1.05] outline-none">
           {text.heading}
         </h1>
         <p className="mt-2 text-quiet">{text.line}</p>
@@ -124,7 +124,7 @@ export function OwnerBoard() {
           {news}
         </p>
         {enquiries && today && (
-          <div className="mt-8 grid gap-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+          <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
             <div>
               {!own && <p className="mb-6 border-2 border-dashed border-line p-4 sm:p-5">{text.none}</p>}
               <ul ref={list}>

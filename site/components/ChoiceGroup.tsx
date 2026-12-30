@@ -4,11 +4,11 @@ import { useId, useRef } from "react";
 
 const layouts = {
   /** As many to a line as fit. */
-  wrap: { group: "flex flex-wrap gap-2", option: "grow nth-[n+4]:min-w-[30%]" },
+  wrap: { group: "flex flex-wrap gap-2", option: "grow px-3.5 nth-[n+4]:min-w-[30%]" },
   /** Three in one row that shares its borders. */
-  joined: { group: "grid grid-cols-3", option: "not-first:-ml-px" },
+  joined: { group: "flex", option: "flex-1 px-1 not-first:-ml-px" },
   /** Two by two on phones, one row of four on wider screens. */
-  four: { group: "grid grid-cols-2 gap-2 sm:grid-cols-4", option: "" },
+  four: { group: "grid grid-cols-2 gap-2 sm:grid-cols-4", option: "px-3.5" },
 };
 
 /** Radio buttons that look like blocks. */
@@ -40,7 +40,7 @@ export function ChoiceGroup<T extends string>({ name, question, options, chosen,
         {options.map(({ value, text }) => (
           <label
             key={value}
-            className={`relative flex min-h-11 cursor-pointer items-center justify-center border border-line bg-card px-3.5 text-center has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:z-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-text ${layouts[layout].option}`}
+            className={`relative flex min-h-11 cursor-pointer items-center justify-center border border-line bg-card text-center has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent has-focus-visible:z-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-text ${layouts[layout].option}`}
           >
             <input
               type="radio"
